@@ -1,0 +1,345 @@
+.filterContainer {
+  position: relative;
+  display: inline-block;
+  z-index: 50;
+}
+
+.toggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--glass-bg);
+  color: var(--foreground);
+  border: 1px solid var(--glass-border);
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.toggleBtn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.filterForm {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--glass-bg);
+  padding: 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  min-width: 250px;
+  animation: slideDown 0.2s ease-out forwards;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.inputGroup {
+  width: 100%;
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--card-border);
+  background: transparent;
+  padding: 0.5rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-bottom-color: var(--accent-primary);
+}
+
+.input::placeholder {
+  color: #111;
+  opacity: 0.75;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .filterForm {
+    right: auto;
+    left: 0;
+    width: max-content;
+  }
+}
+
+/* ── Section divider ── */
+.sectionDivider {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #111;
+  padding: 0.1rem 0 0.2rem;
+  border-bottom: 1px dashed var(--card-border);
+}
+
+/* ── Date+Time group ── */
+.dtGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.5rem 0.4rem;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.02);
+  border: 1px solid var(--card-border);
+}
+
+.dtLabel {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #111;
+}
+
+/* ── Time Field (clock trigger + dropdown) ── */
+.timeField {
+  position: relative;
+  width: 100%;
+}
+
+.clockTrigger {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--card-border);
+  padding: 0.5rem 0.3rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.clockTrigger:hover,
+.clockTrigger:focus {
+  border-bottom-color: var(--accent-primary);
+  outline: none;
+}
+
+.clockIcon {
+  font-size: 1.1rem;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.timeDisplay {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: 0.03em;
+}
+
+.chevron {
+  color: #999;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.timePickerDropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--glass-bg, rgba(255,255,255,0.95));
+  border: 1px solid var(--glass-border, rgba(0,0,0,0.1));
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  backdrop-filter: blur(12px);
+  padding: 0.8rem 0.6rem 0.6rem;
+  z-index: 100;
+  animation: fadeSlideIn 0.15s ease-out forwards;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.timeRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0;
+}
+
+.timeConfirm {
+  display: block;
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.3rem;
+  background: var(--accent-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: opacity 0.15s;
+}
+
+.timeConfirm:hover {
+  opacity: 0.88;
+}
+
+.clockIcon {
+  font-size: 1.1rem;
+  line-height: 1;
+  margin-right: 0.2rem;
+  user-select: none;
+}
+
+/* Spinner widget */
+.spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.spinBtn {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 0.55rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  transition: color 0.15s, background 0.15s;
+  user-select: none;
+}
+
+.spinBtn:hover {
+  color: var(--accent-primary);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.spinInput {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  outline: none;
+  text-align: center;
+  width: 2rem;
+  padding: 0.05rem 0;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+  cursor: text;
+}
+
+.spinInput:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.spinInput:focus {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--accent-primary);
+}
+
+.timeSep {
+  font-weight: 700;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.ampmToggle {
+  display: flex;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  margin-left: 0.3rem;
+}
+
+.ampmBtn {
+  padding: 0.18rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  letter-spacing: 0.03em;
+}
+
+.ampmBtn:hover {
+  background: rgba(0,0,0,0.06);
+}
+
+.ampmActive {
+  background: var(--accent-primary);
+  color: #fff !important;
+}
+
+.autocompleteDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--glass-bg, rgba(255, 255, 255, 0.95));
+  border: 1px solid var(--glass-border, rgba(0, 0, 0, 0.1));
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  backdrop-filter: blur(8px);
+  z-index: 110;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 4px;
+  padding: 0.25rem 0;
+  list-style: none;
+  text-align: left;
+}
+
+.autocompleteItem {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #111;
+  transition: background-color 0.15s;
+}
+
+.autocompleteItem:hover {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--accent-primary);
+}

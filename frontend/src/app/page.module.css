@@ -1,0 +1,16 @@
+.section {
+  padding: 4rem 0;
+  background-color: #F3F4F6; /* Light gray */
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+}
